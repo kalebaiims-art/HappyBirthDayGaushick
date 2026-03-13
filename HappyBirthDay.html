@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaushick's Legendary Birthday 🎉</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        /* BUTTON */
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #ff4d6d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        /* PAGES */
+
+        .page {
+            display: none;
+            padding: 60px 20px;
+        }
+
+        /* SECTIONS */
+
+        .about {
+            background: white;
+            color: black;
+        }
+
+        .gallery {
+            background: white;
+            color: black;
+        }
+
+        .friends {
+            background: #1e1e1e;
+        }
+
+        .friend-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .friend {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+        }
+
+        /* GALLERY */
+
+        .gallery img {
+            width: 200px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        /* BARS */
+
+        .barBox {
+            width: 60%;
+            height: 30px;
+            background: white;
+            margin: auto;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            background: #00ff88;
+        }
+
+        /* HACK SCREEN */
+
+        #hackText {
+            background: black;
+            color: #00ff00;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            text-align: left;
+            font-family: monospace;
+        }
+
+        /* RAGE BUTTON */
+
+        #rageBtn {
+            position: absolute;
+            padding: 15px 25px;
+            background: red;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('friends')">Friends</a>
+        <a onclick="showPage('gallery')">Gallery</a>
+        <a onclick="showPage('gift')">Gift</a>
+        <a onclick="showPage('reaction')">Reaction</a>
+        <a onclick="showPage('cake')">Cake</a>
+        <a onclick="showPage('rage')">Secret Button</a>
+        <a onclick="startHack()">Hack</a>
+        <a onclick="startInstall()">Install OS</a>
+    </nav>
+
+    <!-- HOME -->
+
+    <div id="home" class="page" style="display:block">
+
+        <div class="hero">
+
+            <h1>🎉 Happy Birthday Gaushick 🎉</h1>
+
+            <h2 id="countdown"></h2>
+
+            <p>March 18 — Your Special Day</p>
+
+            <button onclick="showPage('gift');startMusic()">🎁 Open Gift</button>
+
+        </div>
+
+    </div>
+
+    <!-- ABOUT -->
+
+    <div id="about" class="page about">
+
+        <h1>About Gaushick</h1>
+
+        <p>
+            Gaushick is an awesome friend who loves gaming,
+            hanging out and making everyone laugh.
+            This website was made specially for his birthday 🎉
+        </p>
+
+    </div>
+
+    <!-- FRIENDS -->
+
+    <div id="friends" class="page friends">
+
+        <h1>Friends</h1>
+
+        <div class="friend-container">
+
+            <div class="friend">
+                <h3>Friend 1</h3>
+                <p>Gaming buddy 🎮</p>
+            </div>
+
+            <div class="friend">
+                <h3>Friend 2</h3>
+                <p>Always joking 😂</p>
+            </div>
+
+            <div class="friend">
+                <h3>Friend 3</h3>
+                <p>Legend 😎</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GALLERY -->
+
+    <div id="gallery" class="page gallery">
+
+        <h1>Gallery</h1>
+
+        <img src="https://picsum.photos/300/200?1">
+        <img src="https://picsum.photos/300/200?2">
+        <img src="https://picsum.photos/300/200?3">
+        <img src="https://picsum.photos/300/200?4">
+
+    </div>
+
+    <!-- GIFT -->
+
+    <div id="gift" class="page">
+
+        <h1>🎁 Opening Gift...</h1>
+
+        <button onclick="startGift()">Open Gift</button>
+
+        <div class="barBox">
+            <div id="giftBar" class="bar"></div>
+        </div>
+
+        <h2 id="giftText"></h2>
+
+    </div>
+
+    <!-- REACTION -->
+
+    <div id="reaction" class="page">
+
+        <h1>⚡ Reaction Challenge</h1>
+
+        <button onclick="nextStep()">Start</button>
+
+        <h2 id="reactionText"></h2>
+
+    </div>
+
+    <!-- CAKE -->
+
+    <div id="cake" class="page">
+
+        <h1>🎂 Blow the Candles</h1>
+
+        <h2 id="cakeEmoji">🕯️🕯️🕯️🎂🕯️🕯️🕯️</h2>
+
+        <button onclick="blowCandles()">Blow</button>
+
+    </div>
+
+    <!-- RAGE BUTTON -->
+
+    <div id="rage" class="page">
+
+        <h1>Click the Button 😏</h1>
+
+        <button id="rageBtn">CLICK ME</button>
+
+    </div>
+
+    <!-- HACK -->
+
+    <div id="hack" class="page">
+
+        <h1>ACCESSING GAUSHICK FILES...</h1>
+
+        <pre id="hackText"></pre>
+
+    </div>
+
+    <!-- INSTALL -->
+
+    <div id="install" class="page">
+
+        <h1>💻 Installing Gaushick OS</h1>
+
+        <div class="barBox">
+            <div id="installBar" class="bar"></div>
+        </div>
+
+        <h2 id="installText"></h2>
+
+    </div>
+
+    <!-- MUSIC -->
+
+    <audio id="music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+
+        /* MUSIC */
+
+        function startMusic() {
+            document.getElementById("music").play();
+        }
+
+        /* CONFETTI */
+
+        confetti({
+            particleCount: 200,
+            spread: 120,
+            origin: { y: 0.6 }
+        });
+
+        /* PAGE SWITCH */
+
+        function showPage(id) {
+            document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+            document.getElementById(id).style.display = "block";
+        }
+
+        /* COUNTDOWN */
+
+        let birthday = new Date("March 18, 2026").getTime();
+
+        setInterval(function () {
+
+            let now = new Date().getTime();
+            let d = birthday - now;
+
+            let days = Math.floor(d / (1000 * 60 * 60 * 24));
+            let h = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let m = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            let s = Math.floor((d % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML =
+                "🎂 " + days + "d " + h + "h " + m + "m " + s + "s";
+
+        }, 1000);
+
+        /* GIFT PRANK */
+
+        function startGift() {
+
+            let bar = document.getElementById("giftBar");
+            let text = document.getElementById("giftText");
+
+            let w = 0;
+
+            let load = setInterval(function () {
+
+                w++;
+                bar.style.width = w + "%";
+
+                if (w >= 100) {
+
+                    clearInterval(load);
+                    text.innerHTML = "😂 YOU GOT PRANKED GAUSHICK!";
+
+                }
+
+            }, 60);
+
+        }
+
+        /* REACTION */
+
+        let step = 0;
+
+        function nextStep() {
+
+            step++;
+
+            let t = document.getElementById("reactionText");
+
+            if (step == 1) t.innerHTML = "Wait 3 seconds...";
+            else if (step == 2) t.innerHTML = "Now wait 5 seconds...";
+            else if (step == 3) t.innerHTML = "Almost there...";
+            else t.innerHTML = "🎉 PRANKED AGAIN!";
+
+        }
+
+        /* CAKE */
+
+        function blowCandles() {
+            document.getElementById("cakeEmoji").innerHTML = "🎂";
+            alert("Happy Birthday Gaushick!");
+        }
+
+        /* HACK */
+
+        function startHack() {
+
+            showPage("hack");
+
+            let lines = [
+                "Connecting...",
+                "Bypassing firewall...",
+                "Downloading memes...",
+                "Searching embarrassing photos...",
+                "Uploading files...",
+                "ERROR...",
+                "😂 YOU GOT PRANKED!"
+            ];
+
+            let i = 0;
+
+            let hack = setInterval(function () {
+
+                document.getElementById("hackText").innerHTML += lines[i] + "<br>";
+
+                i++;
+
+                if (i >= lines.length) clearInterval(hack);
+
+            }, 900);
+
+        }
+
+        /* INSTALL */
+
+        function startInstall() {
+
+            showPage("install");
+
+            let bar = document.getElementById("installBar");
+            let text = document.getElementById("installText");
+
+            let w = 0;
+
+            let install = setInterval(function () {
+
+                w += 5;
+                bar.style.width = w + "%";
+
+                text.innerHTML = "Installing Gaushick OS " + w + "%";
+
+                if (w >= 100) {
+
+                    clearInterval(install);
+
+                    text.innerHTML = "😂 INSTALL FAILED — PRANK!";
+
+                }
+
+            }, 400);
+
+        }
+
+        /* RAGE BUTTON */
+
+        let btn = document.getElementById("rageBtn");
+
+        btn.addEventListener("mouseover", function () {
+
+            let x = Math.random() * (window.innerWidth - 150);
+            let y = Math.random() * (window.innerHeight - 150);
+
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
